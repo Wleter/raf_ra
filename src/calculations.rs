@@ -255,40 +255,40 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let outflux_0 = &transf * outflux_0;
         let outflux_deriv_0 = &transf * outflux_deriv_0;
 
-        let g_o_terms = &g_n
-            * &outflux_deriv_0
-            * (&g_0 * &outflux_deriv_0 - &outflux_0)
-                .partial_piv_lu()
-                .inverse()
-            * f_0;
-        let denominator = (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_terms * &outflux_deriv_n;
-        let numerator = (&f_n * &influx_deriv_n - &influx_n) - &g_o_terms * &influx_deriv_n;
+        let g_o_terms = (&g_0 * &outflux_deriv_0 - &outflux_0)
+            .partial_piv_lu()
+            .inverse();
+        let g_o_g_o_terms = &g_n * &outflux_deriv_0 * &g_o_terms * &f_0;
 
-        let s_matrix = -denominator.partial_piv_lu().inverse() * numerator;
+        let denominator = (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_g_o_terms * &outflux_deriv_n;
+        let numerator = (&f_n * &influx_deriv_n - &influx_n) - &g_o_g_o_terms * &influx_deriv_n;
+
+        let s_n_matrix = -denominator.partial_piv_lu().inverse() * numerator;
+
+        let s_0_matrix = -g_o_terms * &f_0 * (&influx_deriv_n + &outflux_deriv_n * &s_n_matrix);
 
         let open_channel_count = is_open_channel_n.iter().filter(|val| **val).count();
-        // let mut red_s_matrix = Mat::<c64>::zeros(open_channel_count, open_channel_count);
-        let mut red_s_matrix = Mat::<c64>::zeros(size, open_channel_count);
-        let mut open_channel_indices = Vec::with_capacity(open_channel_count);
+        let mut red_s_0_norm_sqr = vec![0.0; open_channel_count];
+        let mut red_s_n_matrix = Mat::<c64>::zeros(open_channel_count, open_channel_count);
 
         let mut j_full = 0;
         for j in 0..open_channel_count {
             while !is_open_channel_n[j_full] {
                 j_full += 1
             }
-            open_channel_indices.push(j_full);
 
-            // let mut i_full = 0;
-            // for i in 0..open_channel_count {
-            // while !is_open_channel_n[i_full] {
-            //     i_full += 1
-            // }
+            let mut i_full = 0;
+            for i in 0..open_channel_count {
+                while !is_open_channel_n[i_full] {
+                    i_full += 1
+                }
 
-            // red_s_matrix[(i, j)] = s_matrix[(i_full, j_full)];
-            // i_full += 1;
-            // }
+                red_s_n_matrix[(i, j)] = s_n_matrix[(i_full, j_full)];
+                i_full += 1;
+            }
+
             for i in 0..size {
-                red_s_matrix[(i, j)] = s_matrix[(i, j_full)];
+                red_s_0_norm_sqr[j] = s_0_matrix[(i, j_full)].norm_sqr();
             }
 
             j_full += 1;
@@ -312,34 +312,34 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             .collect();
         let momentum_entrance = momenta_red[entrance_red];
 
-        let s_entrance = s_matrix[(entrance, entrance_red)];
-        let s_length =
-            1. / Complex64::new(0., momentum_entrance) * (1. - s_entrance) / (1. + s_entrance);
-        let cross_sects_to: Vec<f64> = (0..size)
+        let s_entrance = red_s_n_matrix[(entrance_red, entrance_red)];
+        let s_length = 1. / Complex64::new(0., momentum_entrance)
+            * (1. - s_entrance) / (1. + s_entrance);
+        let cross_sects_to: Vec<f64> = (0..open_channel_count)
             .into_iter()
             .map(|i| {
                 if i == entrance {
                     PI / momentum_entrance.powi(2) * (1.0 - s_entrance).norm_sqr()
                 } else {
-                    PI / momentum_entrance.powi(2) * (s_matrix[(i, entrance_red)]).norm_sqr()
+                    PI / momentum_entrance.powi(2) * (red_s_n_matrix[(i, entrance_red)]).norm_sqr()
                 }
             })
             .collect();
         let inelastic_cross_sect = cross_sects_to
             .iter()
-            .enumerate()
-            .filter(|(i, _)| *i != entrance)
-            .map(|(_, x)| x)
             .sum();
 
+        let reactive_cross_sect = PI / momentum_entrance.powi(2) * red_s_0_norm_sqr[entrance_red];
+
         let s_matrix_data = ReactiveSMatrixData {
-            s_matrix_vec: problems::mat_as_nested_vec(s_matrix.as_ref()),
+            s_matrix_vec: problems::mat_as_nested_vec(s_n_matrix.as_ref()),
+            reactive_s_matrix_norm_sqr: red_s_0_norm_sqr,
             momenta: momenta_red,
             entrance_nr: entrance_red,
             cross_sects_to,
             inelastic_cross_sect,
+            reactive_cross_sect,
             s_length,
-            open_channel_indices,
         };
 
         [Ok(s_matrix_data)]
@@ -349,12 +349,13 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
 #[derive(Debug, Clone, Serialize)]
 pub struct ReactiveSMatrixData {
     pub s_matrix_vec: Vec<Vec<Complex64>>,
+    pub reactive_s_matrix_norm_sqr: Vec<f64>,
     pub momenta: Vec<f64>,
     pub entrance_nr: usize,
-    pub open_channel_indices: Vec<usize>,
 
     pub cross_sects_to: Vec<f64>,
     pub inelastic_cross_sect: f64,
+    pub reactive_cross_sect: f64,
     pub s_length: Complex64,
 }
 
