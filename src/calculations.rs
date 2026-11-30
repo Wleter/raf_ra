@@ -288,7 +288,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             }
 
             for i in 0..size {
-                red_s_0_norm_sqr[j] = s_0_matrix[(i, j_full)].norm_sqr();
+                red_s_0_norm_sqr[j] += s_0_matrix[(i, j_full)].norm_sqr();
             }
 
             j_full += 1;
@@ -318,7 +318,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let cross_sects_to: Vec<f64> = (0..open_channel_count)
             .into_iter()
             .map(|i| {
-                if i == entrance {
+                if i == entrance_red {
                     PI / momentum_entrance.powi(2) * (1.0 - s_entrance).norm_sqr()
                 } else {
                     PI / momentum_entrance.powi(2) * (red_s_n_matrix[(i, entrance_red)]).norm_sqr()
@@ -327,6 +327,9 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             .collect();
         let inelastic_cross_sect = cross_sects_to
             .iter()
+            .enumerate()
+            .filter(|(i, _)| *i != entrance_red)
+            .map(|(_, x)| x)
             .sum();
 
         let reactive_cross_sect = PI / momentum_entrance.powi(2) * red_s_0_norm_sqr[entrance_red];
