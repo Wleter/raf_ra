@@ -237,6 +237,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
 
         let mut outflux_0 = Diag::zeros(size);
         let mut outflux_deriv_0 = Diag::zeros(size);
+        let transf_0 = levels.U();
+        let transf_0 = Mat::from_fn(size, size, |i, j| c64::from(transf_0[(i, j)]));
 
         for i in 0..size {
             let momentum = momenta_0[i];
@@ -252,8 +254,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             }
         }
 
-        let outflux_0 = &transf * outflux_0;
-        let outflux_deriv_0 = &transf * outflux_deriv_0;
+        let outflux_0 = &transf_0 * outflux_0;
+        let outflux_deriv_0 = &transf_0 * outflux_deriv_0;
 
         let g_o_terms = (&g_0 * &outflux_deriv_0 - &outflux_0)
             .partial_piv_lu()
@@ -288,7 +290,9 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             }
 
             for i in 0..size {
-                red_s_0_norm_sqr[j] += s_0_matrix[(i, j_full)].norm_sqr();
+                if is_open_channel_0[i] {
+                    red_s_0_norm_sqr[j] += s_0_matrix[(i, j_full)].norm_sqr();
+                }
             }
 
             j_full += 1;
@@ -335,7 +339,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let reactive_cross_sect = PI / momentum_entrance.powi(2) * red_s_0_norm_sqr[entrance_red];
 
         let s_matrix_data = ReactiveSMatrixData {
-            s_matrix_vec: problems::mat_as_nested_vec(s_n_matrix.as_ref()),
+            s_matrix_vec: problems::mat_as_nested_vec(red_s_n_matrix.as_ref()),
             reactive_s_matrix_norm_sqr: red_s_0_norm_sqr,
             momenta: momenta_red,
             entrance_nr: entrance_red,
