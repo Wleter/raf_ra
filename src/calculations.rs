@@ -382,18 +382,33 @@ fn regular_solutions(
     ) {
         (Some(r_change), Some(lr_propagator)) => {
             let r_change = converter.scalar_value(r_change);
+            if (boundary.r_start >= r_change && matches!(boundary.direction, Direction::Outwards))
+                || (r_end >= r_change && matches!(boundary.direction, Direction::Inwards))
+            {
+                let mut propagator = lr_propagator.get_propagator(boundary, w_matrix);
+                propagator.insert_watcher(&mut regular_solution);
 
-            let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
-            propagator.insert_watcher(&mut regular_solution);
-            let nodes = propagator.nodes();
+                propagator.propagate_to(r_end).to_owned()
+            } else if (boundary.r_start <= r_change && matches!(boundary.direction, Direction::Inwards))
+                || (r_end <= r_change && matches!(boundary.direction, Direction::Outwards))
+            {
+                let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
+                propagator.insert_watcher(&mut regular_solution);
 
-            let solution = propagator.propagate_to(r_change).to_owned();
-            drop(propagator);
+                propagator.propagate_to(r_end).to_owned()
+            } else {
+                let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
+                propagator.insert_watcher(&mut regular_solution);
 
-            let mut lr_propagator = lr_propagator.transfer_propagator(solution, nodes, w_matrix);
-            lr_propagator.insert_watcher(&mut regular_solution);
+                let solution = propagator.propagate_to(r_change).to_owned();
+                let nodes = propagator.nodes();
+                drop(propagator);
 
-            lr_propagator.propagate_to(r_end).to_owned()
+                let mut lr_propagator = lr_propagator.transfer_propagator(solution, nodes, w_matrix);
+                lr_propagator.insert_watcher(&mut regular_solution);
+
+                lr_propagator.propagate_to(r_end).to_owned()
+            }
         }
         _ => {
             let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
