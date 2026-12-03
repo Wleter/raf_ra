@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "ahash"
-version = "0.8.13"
+version = "0.8.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0fca89247609239eeb6915e6991111866b92d7b31025e69302bbf430cc4d2c38"
+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
 dependencies = [
  "cfg-if",
  "getrandom 0.4.3",
@@ -27,9 +27,9 @@ dependencies = [
 
 [[package]]
 name = "allocator-api2"
-version = "0.2.21"
+version = "0.2.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "anstream"
@@ -109,7 +109,7 @@ dependencies = [
 [[package]]
 name = "atomic_systems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "cc_qol_utils",
@@ -190,15 +190,15 @@ dependencies = [
 
 [[package]]
 name = "byteorder"
-version = "1.5.0"
+version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "cc"
-version = "1.11.3"
+version = "1.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -207,7 +207,7 @@ dependencies = [
 [[package]]
 name = "cc_calculations"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "atomic_systems",
@@ -230,7 +230,7 @@ dependencies = [
 [[package]]
 name = "cc_derive"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -241,7 +241,7 @@ dependencies = [
 [[package]]
 name = "cc_math_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "puruspe",
 ]
@@ -249,7 +249,7 @@ dependencies = [
 [[package]]
 name = "cc_matrix_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "faer",
 ]
@@ -257,7 +257,7 @@ dependencies = [
 [[package]]
 name = "cc_problems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "atomic_systems",
@@ -281,7 +281,7 @@ dependencies = [
 [[package]]
 name = "cc_propagator"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "cc_math_utils",
  "cc_matrix_utils",
@@ -291,7 +291,7 @@ dependencies = [
 [[package]]
 name = "cc_qol_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "downcast-rs",
@@ -304,7 +304,7 @@ dependencies = [
 [[package]]
 name = "cc_system"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "cc_derive",
@@ -325,9 +325,9 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "clap"
-version = "4.6.9"
+version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
 dependencies = [
  "clap_builder",
  "clap_derive",
@@ -335,9 +335,9 @@ dependencies = [
 
 [[package]]
 name = "clap_builder"
-version = "4.6.7"
+version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
+checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
 dependencies = [
  "anstream",
  "anstyle",
@@ -399,7 +399,7 @@ dependencies = [
 [[package]]
 name = "coupled_chan"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "cc_math_utils",
  "cc_matrix_utils",
@@ -413,7 +413,7 @@ dependencies = [
 [[package]]
 name = "coupled_chan_cli"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "anyhow",
  "cc_calculations",
@@ -681,9 +681,9 @@ dependencies = [
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.15"
+version = "0.1.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
 name = "fluent-uri"
@@ -863,14 +863,12 @@ checksum = "d2c81fb5260e37854d09d5c87183309fd8c555b75289427884b25660bc87a85e"
 
 [[package]]
 name = "generator"
-version = "0.8.12"
+version = "0.8.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea6c6a73cd1aa4f4f00c02b109fa55d3a9d6ecc2fc4f53177b74ed6ee23b0c53"
+checksum = "66831419d9074e766421508dff218bf79d99616bc5e56e34599d3b433714a4a4"
 dependencies = [
- "cc",
  "libc",
  "log",
- "rustversion",
  "windows-core",
  "windows-sys 0.61.2",
 ]
@@ -952,7 +950,7 @@ checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 [[package]]
 name = "hilbert_space"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "cc_matrix_utils",
  "downcast-rs",
@@ -1046,9 +1044,9 @@ checksum = "9dbbfed4e59ba9750e15ba154fdfd9329cee16ff3df539c2666b70f58cc32105"
 
 [[package]]
 name = "jsonschema"
-version = "0.63.1"
+version = "0.63.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f048e101172edb2c5f0351d7e3bc3796ac89b7f150e64b0cbd20dd82215b2160"
+checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
 dependencies = [
  "ahash",
  "bytecount",
@@ -1074,18 +1072,18 @@ dependencies = [
 
 [[package]]
 name = "jsonschema-regex"
-version = "0.63.1"
+version = "0.63.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3ef369677a99a8c7381196491eb4e0a718c337756cf82bdb91303933789f181"
+checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
 dependencies = [
  "regex-syntax",
 ]
 
 [[package]]
 name = "jsonschema-value"
-version = "0.63.1"
+version = "0.63.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d698d83c2661d1e6f289b567a73e95d5549ec155775260e93165110a583296f4"
+checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
 dependencies = [
  "ahash",
  "bytecount",
@@ -1796,9 +1794,9 @@ dependencies = [
 
 [[package]]
 name = "referencing"
-version = "0.63.1"
+version = "0.63.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f768339da7ef756decd99f3c6ada0c0ffdc0a7522c37032916bed80db94d0b5c"
+checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
 dependencies = [
  "ahash",
  "fluent-uri",
@@ -1979,7 +1977,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "single_chan"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "cc_math_utils",
  "cc_propagator",
@@ -2006,7 +2004,7 @@ dependencies = [
 [[package]]
 name = "spin_algebra"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "clebsch-gordan",
  "hilbert_space",
@@ -2151,9 +2149,9 @@ dependencies = [
 
 [[package]]
 name = "toml"
-version = "1.2.2+spec-1.1.0"
+version = "1.2.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5426cb1b964690d913f6c5c1a1ae0b42f428ec506bb4d452876d7a209c9bca3b"
+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
 dependencies = [
  "indexmap",
  "serde_core",
@@ -2175,9 +2173,9 @@ dependencies = [
 
 [[package]]
 name = "toml_edit"
-version = "0.25.20+spec-1.1.0"
+version = "0.25.21+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e76360e201d6dbd6583e17795ba71a88f47365a9139c8450a7979c32303b8e73"
+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
 dependencies = [
  "indexmap",
  "toml_datetime",
@@ -2187,9 +2185,9 @@ dependencies = [
 
 [[package]]
 name = "toml_parser"
-version = "1.1.6+spec-1.1.0"
+version = "1.1.7+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow",
 ]
@@ -2282,7 +2280,7 @@ checksum = "81e544489bf3d8ef66c953931f56617f423cd4b5494be343d9b9d3dda037b9a3"
 [[package]]
 name = "unit_systems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#91b5226712495565a2b8344f1a9bdcf320250ed6"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#55ec623cfbef5e0fd149a6427ead6d76e9b9c79c"
 dependencies = [
  "num-rational",
  "num-traits",
@@ -2554,18 +2552,18 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "zerocopy"
-version = "0.8.64"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed43f3060383c64b000f3c630550aebdfa9d3b76d48de32390483dd2cc7e0865"
+checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
 dependencies = [
  "zerocopy-derive",
 ]
 
 [[package]]
 name = "zerocopy-derive"
-version = "0.8.64"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5cbd820fe3e35fb38c83b6dc7e6b1618bc46e0cd10073ae94e8d52dc468d8b9"
+checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
 dependencies = [
  "proc-macro2",
  "quote",
