@@ -1,10 +1,12 @@
-use std::f64::consts::PI;
+use std::{f64::consts::PI, marker::PhantomData};
 
 use cc_calculations::{
     calculations::{
         DynCalc, Modified, SingleCalc,
         dependence::DependenceCalc,
-        modifications::{FloatCalcMod, ModifyRegistry, ScalarCalcMod},
+        modifications::{
+            FloatCalcMod, ModificationAction, ModifyParam, ModifyRegistry, ScalarCalcMod,
+        },
         scattering::{ScatteringCalc, TwoSegmentPropagator},
     },
     modify_recipe,
@@ -42,6 +44,7 @@ use cc_problems::{
 };
 use cc_system::parameters::{Parameters, TypedParamId};
 use serde::{Deserialize, Serialize};
+use serde_json::Number;
 
 // Based on "Cold Collision Dynamics of NH Radicals" Janssen
 
@@ -86,6 +89,13 @@ pub fn reactive_scattering_calc_mods<P: Problem + 'static>()
                     .propagator
                     .scale_step(v))
             ),
+        ),
+        (
+            "entrance",
+            modify_recipe!(|x| NumberCalcMod::new(
+                x,
+                |r: &mut ReactiveScatteringCalcInput, v: u32| r.entrance = v as usize
+            )),
         ),
     ])
 }
@@ -244,7 +254,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             let momentum = momenta_0[i];
             if is_open_channel_0[i] {
                 outflux_0[i] = c64::from_polar(1. / momentum.sqrt(), -momentum * r_min);
-                outflux_deriv_0[i] = -c64::i() * c64::from_polar(momentum.sqrt(), -momentum * r_min);
+                outflux_deriv_0[i] =
+                    -c64::i() * c64::from_polar(momentum.sqrt(), -momentum * r_min);
             } else {
                 // outflux_0[i] = c64::from(momentum * r_min);
                 // outflux_deriv_0[i] = c64::from(momentum * r_min) * momentum;
@@ -262,7 +273,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             .inverse();
         let g_o_g_o_terms = &g_n * &outflux_deriv_0 * &g_o_terms * &f_0;
 
-        let denominator = (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_g_o_terms * &outflux_deriv_n;
+        let denominator =
+            (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_g_o_terms * &outflux_deriv_n;
         let numerator = (&f_n * &influx_deriv_n - &influx_n) - &g_o_g_o_terms * &influx_deriv_n;
 
         let s_n_matrix = -denominator.partial_piv_lu().inverse() * numerator;
@@ -317,8 +329,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let momentum_entrance = momenta_red[entrance_red];
 
         let s_entrance = red_s_n_matrix[(entrance_red, entrance_red)];
-        let s_length = 1. / Complex64::new(0., momentum_entrance)
-            * (1. - s_entrance) / (1. + s_entrance);
+        let s_length =
+            1. / Complex64::new(0., momentum_entrance) * (1. - s_entrance) / (1. + s_entrance);
         let cross_sects_to: Vec<f64> = (0..open_channel_count)
             .into_iter()
             .map(|i| {
@@ -389,12 +401,25 @@ fn regular_solutions(
                 propagator.insert_watcher(&mut regular_solution);
 
                 propagator.propagate_to(r_end).to_owned()
-            } else if (boundary.r_start <= r_change && matches!(boundary.direction, Direction::Inwards))
+            } else if (boundary.r_start <= r_change
+                && matches!(boundary.direction, Direction::Inwards))
                 || (r_end <= r_change && matches!(boundary.direction, Direction::Outwards))
             {
                 let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
                 propagator.insert_watcher(&mut regular_solution);
 
+                propagator.propagate_to(r_end).to_owned()
+            } else if matches!(boundary.direction, Direction::Inwards) {
+                let mut lr_propagator = lr_propagator.get_propagator(boundary, w_matrix);
+                lr_propagator.insert_watcher(&mut regular_solution);
+                let solution = lr_propagator.propagate_to(r_change).to_owned();
+                let nodes = lr_propagator.nodes();
+                drop(lr_propagator);
+
+                let mut propagator = propagator
+                    .propagator
+                    .transfer_propagator(solution, nodes, w_matrix);
+                propagator.insert_watcher(&mut regular_solution);
                 propagator.propagate_to(r_end).to_owned()
             } else {
                 let mut propagator = propagator.propagator.get_propagator(boundary, w_matrix);
@@ -404,7 +429,8 @@ fn regular_solutions(
                 let nodes = propagator.nodes();
                 drop(propagator);
 
-                let mut lr_propagator = lr_propagator.transfer_propagator(solution, nodes, w_matrix);
+                let mut lr_propagator =
+                    lr_propagator.transfer_propagator(solution, nodes, w_matrix);
                 lr_propagator.insert_watcher(&mut regular_solution);
 
                 lr_propagator.propagate_to(r_end).to_owned()
@@ -463,4 +489,57 @@ pub fn rotor_atom_b_field_reactive_scattering() -> Box<dyn DynCalc<RotorAtomInBF
         .extend(reactive_scattering_calc_mods());
 
     Box::new(DependenceCalc::new(scattering_calc, registry))
+}
+
+pub struct NumberCalcMod<T, P, C, F>
+where
+    T: Into<i128> + TryFrom<i128>,
+    P: Problem,
+    F: Fn(&mut C, T),
+{
+    value: T,
+    conversion: F,
+    phantom: PhantomData<(P, C)>,
+}
+
+impl<T, P, C, F> NumberCalcMod<T, P, C, F>
+where
+    T: Into<i128> + TryFrom<i128>,
+    P: Problem,
+    F: Fn(&mut C, T),
+{
+    pub fn new(value: T, conversion: F) -> Self {
+        Self {
+            value,
+            conversion,
+            phantom: PhantomData,
+        }
+    }
+}
+
+impl<T, P, C, F> ModifyParam for NumberCalcMod<T, P, C, F>
+where
+    T: Into<i128> + TryFrom<i128> + Copy + Send + Sync,
+    P: Problem,
+    C: Send + Sync,
+    F: Fn(&mut C, T) + Send + Sync,
+    <T as TryFrom<i128>>::Error: std::fmt::Debug,
+{
+    type P = P;
+    type C = C;
+
+    fn prep_modify(&self, modified: &mut Modified<Self::P, Self::C>) -> ModificationAction {
+        (self.conversion)(modified.calc_input, self.value);
+
+        ModificationAction::CalcChange
+    }
+
+    fn as_number(&self) -> Number {
+        Number::from_i128(self.value.into()).unwrap()
+    }
+
+    fn mut_number(&mut self, number: Number) {
+        let value = number.as_i128().unwrap();
+        self.value = value.try_into().unwrap()
+    }
 }

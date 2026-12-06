@@ -4,12 +4,13 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-coupled_chan_cli = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" } 
-cc_problems = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" } 
-cc_calculations = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" } 
-cc_system = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" } 
-cc_math_utils = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" } 
+coupled_chan_cli = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" }
+cc_problems = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" }
+cc_calculations = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" }
+cc_system = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" }
+cc_math_utils = { git = "https://github.com/wleter/coupled_chan_rs", branch = "dev" }
 
 anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 schemars = "1.2"
+serde_json = "1.0"

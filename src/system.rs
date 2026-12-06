@@ -92,17 +92,22 @@ where
         (
             "l_max",
             modify_recipe!(
-                |l_max| NumberCalcMod::new(l_max, |r: &mut P::BasisRecipe, l| r.tram.l_max = Some(l))
+                |l_max| NumberCalcMod::new(l_max, |r: &mut P::BasisRecipe, l| r.tram.l_max =
+                    Some(l))
             ),
         ),
         (
             "n_tot",
-            modify_recipe!(|n_tot| NumberCalcMod::new(n_tot, |r: &mut P::BasisRecipe, n| match &mut r.tram.n_tot {
-                TotalRotationRecipe::Single(n_tot) => *n_tot = n,
-                TotalRotationRecipe::SingleWithProjection(n_tot, _) => *n_tot = n,
-                TotalRotationRecipe::UpTo(n_tot) => *n_tot = n,
-                TotalRotationRecipe::UpToAllProjections(n_tot) => *n_tot = n,
-            })),
+            modify_recipe!(
+                |n_tot| NumberCalcMod::new(n_tot, |r: &mut P::BasisRecipe, n| {
+                    match &mut r.tram.n_tot {
+                        TotalRotationRecipe::Single(n_tot) => *n_tot = n,
+                        TotalRotationRecipe::SingleWithProjection(n_tot, _) => *n_tot = n,
+                        TotalRotationRecipe::UpTo(n_tot) => *n_tot = n,
+                        TotalRotationRecipe::UpToAllProjections(n_tot) => *n_tot = n,
+                    }
+                })
+            ),
         ),
     ])
 }
@@ -168,7 +173,7 @@ pub fn rotor_atom_levels_be_field_scan() -> Box<dyn DynCalc<RotorAtomInBEFieldPr
             "electric_field",
             modify_recipe!(|b| ScalarParamMod::new(b, ids.e_field)),
         ),
-        ]);
+    ]);
     Box::new(DependenceCalc::new(levels_calc, registry))
 }
 

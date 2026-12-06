@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "ahash"
-version = "0.8.15"
+version = "0.8.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
+checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
 dependencies = [
  "cfg-if",
  "getrandom 0.4.3",
@@ -109,7 +109,7 @@ dependencies = [
 [[package]]
 name = "atomic_systems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "cc_qol_utils",
@@ -196,9 +196,9 @@ checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "cc"
-version = "1.12.0"
+version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -207,7 +207,7 @@ dependencies = [
 [[package]]
 name = "cc_calculations"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "atomic_systems",
@@ -230,7 +230,7 @@ dependencies = [
 [[package]]
 name = "cc_derive"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -241,7 +241,7 @@ dependencies = [
 [[package]]
 name = "cc_math_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "puruspe",
 ]
@@ -249,7 +249,7 @@ dependencies = [
 [[package]]
 name = "cc_matrix_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "faer",
 ]
@@ -257,7 +257,7 @@ dependencies = [
 [[package]]
 name = "cc_problems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "atomic_systems",
@@ -281,7 +281,7 @@ dependencies = [
 [[package]]
 name = "cc_propagator"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "cc_math_utils",
  "cc_matrix_utils",
@@ -291,7 +291,7 @@ dependencies = [
 [[package]]
 name = "cc_qol_utils"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "downcast-rs",
@@ -304,7 +304,7 @@ dependencies = [
 [[package]]
 name = "cc_system"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "cc_derive",
@@ -386,20 +386,20 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
 name = "console"
-version = "0.16.6"
+version = "0.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3"
+checksum = "c6d7d7104419e9f286686dbf55e39bcd6671b36c3e3d65eab354be7941b0d03e"
 dependencies = [
  "encode_unicode",
  "libc",
  "unicode-width",
- "windows-sys 0.61.2",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
 name = "coupled_chan"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "cc_math_utils",
  "cc_matrix_utils",
@@ -413,7 +413,7 @@ dependencies = [
 [[package]]
 name = "coupled_chan_cli"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "anyhow",
  "cc_calculations",
@@ -681,9 +681,9 @@ dependencies = [
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.16"
+version = "0.1.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fluent-uri"
@@ -950,7 +950,7 @@ checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 [[package]]
 name = "hilbert_space"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "cc_matrix_utils",
  "downcast-rs",
@@ -1181,9 +1181,9 @@ dependencies = [
 
 [[package]]
 name = "memchr"
-version = "2.8.3"
+version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "micromap"
@@ -1666,6 +1666,7 @@ dependencies = [
  "coupled_chan_cli",
  "schemars",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1977,7 +1978,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "single_chan"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "cc_math_utils",
  "cc_propagator",
@@ -2004,7 +2005,7 @@ dependencies = [
 [[package]]
 name = "spin_algebra"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "clebsch-gordan",
  "hilbert_space",
@@ -2280,7 +2281,7 @@ checksum = "81e544489bf3d8ef66c953931f56617f423cd4b5494be343d9b9d3dda037b9a3"
 [[package]]
 name = "unit_systems"
 version = "0.1.0"
-source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#67b8a95b721952a836214667426d8fe5ed4fe0e7"
+source = "git+https://github.com/wleter/coupled_chan_rs?branch=dev#20361b9bf1a898bfe055e34a90039e486f42423d"
 dependencies = [
  "num-rational",
  "num-traits",
