@@ -230,15 +230,15 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let mut values = Matrix::zeros(size, size);
         w_matrix.value_inplace(r_min, &mut values);
 
-        let levels = values.self_adjoint_eigen(Side::Lower).unwrap();
+        let levels_0 = values.self_adjoint_eigen(Side::Lower).unwrap();
 
-        let is_open_channel_0 = levels
+        let is_open_channel_0 = levels_0
             .S()
             .column_vector()
             .iter()
             .map(|&val| val > 0.)
             .collect::<Vec<bool>>();
-        let momenta_0: Vec<f64> = levels
+        let momenta_0: Vec<f64> = levels_0
             .S()
             .column_vector()
             .iter()
@@ -247,7 +247,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
 
         let mut outflux_0 = Diag::zeros(size);
         let mut outflux_deriv_0 = Diag::zeros(size);
-        let transf_0 = levels.U();
+        let transf_0 = levels_0.U();
         let transf_0 = Mat::from_fn(size, size, |i, j| c64::from(transf_0[(i, j)]));
 
         for i in 0..size {
@@ -320,6 +320,13 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             .expect("Closed entrance channel")
             .0;
 
+        let ls_red: Vec<u32> = levels.l
+            .iter()
+            .zip(&is_open_channel_n)
+            .filter(|(_, x)| **x)
+            .map(|x| *x.0)
+            .collect();
+
         let momenta_red: Vec<f64> = momenta_n
             .into_iter()
             .zip(is_open_channel_n)
@@ -359,6 +366,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             inelastic_cross_sect,
             reactive_cross_sect,
             s_length,
+            ls: ls_red
         };
 
         [Ok(s_matrix_data)]
@@ -370,6 +378,8 @@ pub struct ReactiveSMatrixData {
     pub s_matrix_vec: Vec<Vec<Complex64>>,
     pub reactive_s_matrix_norm_sqr: Vec<f64>,
     pub momenta: Vec<f64>,
+    pub ls: Vec<u32>,
+
     pub entrance_nr: usize,
 
     pub cross_sects_to: Vec<f64>,
