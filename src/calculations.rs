@@ -247,6 +247,8 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
 
         let mut outflux_0 = Diag::zeros(size);
         let mut outflux_deriv_0 = Diag::zeros(size);
+        let mut influx_0 = Diag::zeros(size);
+        let mut influx_deriv_0 = Diag::zeros(size);
         let transf_0 = levels.U();
         let transf_0 = Mat::from_fn(size, size, |i, j| c64::from(transf_0[(i, j)]));
 
@@ -256,33 +258,45 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
                 outflux_0[i] = c64::from_polar(1. / momentum.sqrt(), -momentum * r_min);
                 outflux_deriv_0[i] =
                     -c64::i() * c64::from_polar(momentum.sqrt(), -momentum * r_min);
+
+                influx_0[i] = c64::from_polar(1. / momentum.sqrt(), momentum * r_min);
+                influx_deriv_0[i] =
+                    c64::i() * c64::from_polar(momentum.sqrt(), momentum * r_min);
             } else {
                 // outflux_0[i] = c64::from(momentum * r_min);
                 // outflux_deriv_0[i] = c64::from(momentum * r_min) * momentum;
 
                 outflux_0[i] = c64::from(1.);
                 outflux_deriv_0[i] = c64::from(momentum);
+
+                influx_0[i] = c64::from(1.);
+                influx_deriv_0[i] = -c64::from(momentum);
             }
         }
 
         let outflux_0 = &transf_0 * outflux_0;
         let outflux_deriv_0 = &transf_0 * outflux_deriv_0;
+        let influx_0 = &transf_0 * influx_0;
+        let influx_deriv_0 = &transf_0 * influx_deriv_0;
 
         let g_o_terms = (&g_0 * &outflux_deriv_0 - &outflux_0)
             .partial_piv_lu()
             .inverse();
         let g_o_g_o_terms = &g_n * &outflux_deriv_0 * &g_o_terms * &f_0;
 
-        let denominator =
-            (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_g_o_terms * &outflux_deriv_n;
+        let denominator = (&f_n * &outflux_deriv_n - &outflux_n) - &g_o_g_o_terms * &outflux_deriv_n;
+        let denominator = denominator.partial_piv_lu().inverse();
         let numerator = (&f_n * &influx_deriv_n - &influx_n) - &g_o_g_o_terms * &influx_deriv_n;
 
-        let s_n_matrix = -denominator.partial_piv_lu().inverse() * numerator;
-
+        let s_n_matrix = -&denominator * numerator;
         let s_0_matrix = -g_o_terms * &f_0 * (&influx_deriv_n + &outflux_deriv_n * &s_n_matrix);
+
+        let numerator = &g_n * &influx_deriv_0 - &g_o_g_o_terms * (&g_0 * &influx_deriv_0 - &influx_0);
+        let s_n_rev_matrix = -&denominator * &numerator;
 
         let open_channel_count = is_open_channel_n.iter().filter(|val| **val).count();
         let mut red_s_0_norm_sqr = vec![0.0; open_channel_count];
+        let mut red_s_n_rev_norm_sqr = vec![0.0; open_channel_count];
         let mut red_s_n_matrix = Mat::<c64>::zeros(open_channel_count, open_channel_count);
 
         let mut j_full = 0;
@@ -304,6 +318,9 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
             for i in 0..size {
                 if is_open_channel_0[i] {
                     red_s_0_norm_sqr[j] += s_0_matrix[(i, j_full)].norm_sqr();
+                }
+                if is_open_channel_0[i] {
+                    red_s_n_rev_norm_sqr[j] += s_n_rev_matrix[(j_full, i)].norm_sqr();
                 }
             }
 
@@ -353,6 +370,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
         let s_matrix_data = ReactiveSMatrixData {
             s_matrix_vec: problems::mat_as_nested_vec(red_s_n_matrix.as_ref()),
             reactive_s_matrix_norm_sqr: red_s_0_norm_sqr,
+            relaxation_s_matrix_norm_sqr: red_s_n_rev_norm_sqr,
             momenta: momenta_red,
             entrance_nr: entrance_red,
             cross_sects_to,
@@ -369,6 +387,7 @@ impl<P: Problem> SingleCalc for ReactiveScatteringCalc<P> {
 pub struct ReactiveSMatrixData {
     pub s_matrix_vec: Vec<Vec<Complex64>>,
     pub reactive_s_matrix_norm_sqr: Vec<f64>,
+    pub relaxation_s_matrix_norm_sqr: Vec<f64>,
     pub momenta: Vec<f64>,
     pub entrance_nr: usize,
 
